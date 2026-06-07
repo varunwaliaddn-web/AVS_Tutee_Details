@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Assam Valley School — Tutee Profile</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1a2e1a;
+    --gold: #c8a84b;
+    --gold-light: #e8c97a;
+    --cream: #f5f0e8;
+    --warm-white: #faf8f4;
+    --bark: #4a3728;
+    --mist: #d4cfc6;
+    --accent: #8b3a1e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'DM Mono', monospace; background: var(--warm-white); color: var(--forest); min-height: 100vh; }
+
+  /* ── ACTION BAR ── */
+  .action-bar {
+    background: var(--cream);
+    border-bottom: 1px solid var(--mist);
+    padding: 10px 24px;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .action-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 18px;
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border: 1px solid;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: transparent;
+  }
+  .action-btn svg { width:13px; height:13px; flex-shrink:0; }
+  .action-btn.green  { border-color: var(--forest); color: var(--forest); }
+  .action-btn.green:hover  { background: var(--forest); color: var(--gold); }
+  .action-btn.gold   { border-color: var(--gold); color: var(--bark); }
+  .action-btn.gold:hover   { background: var(--gold); color: var(--forest); }
+  .action-btn.amber  { border-color: var(--accent); color: var(--accent); }
+  .action-btn.amber:hover  { background: var(--accent); color: var(--cream); }
+
+  /* edit banner */
+  .edit-mode-banner {
+    display: none;
+    background: #fff3cd;
+    border-bottom: 2px solid #ffc107;
+    color: #856404;
+    text-align: center;
+    padding: 10px 20px;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .edit-mode-banner.show { display: block; }
+
+  /* ── HEADER ── */
+  .header {
+    background: var(--forest);
+    padding: 48px 40px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 40px, rgba(200,168,75,0.04) 40px, rgba(200,168,75,0.04) 41px);
+  }
+  .header-inner { max-width: 900px; margin: 0 auto; position: relative; z-index: 1; text-align: center; }
+  .school-motto { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 11px; letter-spacing: 4px; color: var(--gold); text-transform: uppercase; margin-bottom: 16px; }
+  .school-name { font-family: 'Cormorant Garamond', serif; font-size: clamp(28px, 5vw, 48px); font-weight: 300; color: var(--cream); letter-spacing: 3px; line-height: 1.1; margin-bottom: 8px; }
+  .form-title { font-size: 10px; letter-spacing: 5px; color: var(--gold); text-transform: uppercase; margin-bottom: 20px; }
+  .tagline { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 13px; color: rgba(245,240,232,0.6); max-width: 500px; margin: 0 auto 20px; line-height: 1.8; }
+  .core-values { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+  .core-values span { font-size: 9px; letter-spacing: 3px; color: var(--gold-light); text-transform: uppercase; padding: 4px 12px; border: 1px solid rgba(200,168,75,0.3); }
+  .academic-year { margin-top: 20px; font-size: 10px; letter-spacing: 4px; color: var(--mist); text-transform: uppercase; }
+
+  /* ── FORM ── */
+  .form-container { max-width: 900px; margin: 0 auto; padding: 48px 24px 80px; }
+  .section { margin-bottom: 56px; animation: fadeUp 0.5s ease both; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+  .section:nth-child(1){animation-delay:0.05s} .section:nth-child(2){animation-delay:0.1s}
+  .section:nth-child(3){animation-delay:0.15s} .section:nth-child(4){animation-delay:0.2s}
+  .section:nth-child(5){animation-delay:0.25s} .section:nth-child(6){animation-delay:0.3s}
+  .section-label { font-size: 9px; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 24px; padding-bottom: 12px; border-bottom: 1px solid rgba(200,168,75,0.25); display: flex; align-items: center; gap: 12px; }
+  .section-label::after { content:''; flex:1; height:1px; background: linear-gradient(to right, rgba(200,168,75,0.25), transparent); }
+  .grid { display: grid; gap: 20px; }
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 600px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+  .field { display: flex; flex-direction: column; gap: 8px; }
+  .field.full { grid-column: 1 / -1; }
+  label { font-size: 9px; letter-spacing: 3px; text-transform: uppercase; color: var(--bark); font-weight: 400; }
+  input[type="text"], input[type="email"], input[type="tel"], input[type="date"], input[type="number"], select, textarea {
+    background: transparent; border: none; border-bottom: 1px solid var(--mist);
+    padding: 10px 0; font-family: 'DM Mono', monospace; font-size: 13px; color: var(--forest);
+    width: 100%; outline: none; transition: border-color 0.2s; -webkit-appearance: none;
+  }
+  input:focus, select:focus, textarea:focus { border-bottom-color: var(--gold); }
+  input::placeholder, textarea::placeholder { color: var(--mist); font-size: 12px; }
+  select { cursor: pointer; background: transparent; }
+  select option { background: var(--warm-white); }
+  textarea { resize: vertical; min-height: 80px; border: 1px solid var(--mist); padding: 12px; margin-top: 4px; border-radius: 2px; }
+  textarea:focus { border-color: var(--gold); }
+  .academics-row { display: flex; gap: 24px; flex-wrap: wrap; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(212,207,198,0.4); }
+  .academics-row label { letter-spacing: 0; font-size: 10px; text-transform: none; }
+  .radio-group { display: flex; gap: 20px; flex-wrap: wrap; }
+  .radio-label { display: flex; align-items: center; gap: 8px; cursor: pointer; font-size: 10px; letter-spacing: 1px; color: var(--bark); }
+  .radio-label input[type="radio"] { width:14px; height:14px; border:1px solid var(--mist); border-radius:50%; appearance:none; -webkit-appearance:none; cursor:pointer; position:relative; transition:border-color 0.2s; padding:0; margin:0; flex-shrink:0; }
+  .radio-label input[type="radio"]:checked { border-color: var(--gold); background: radial-gradient(circle, var(--gold) 50%, transparent 50%); }
+  .table-wrapper { overflow-x: auto; margin-top: 8px; }
+  table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  thead tr { background: var(--forest); color: var(--cream); }
+  thead tr:first-child th { padding: 12px 14px; text-align: center; font-size: 9px; letter-spacing: 3px; text-transform: uppercase; font-weight: 400; }
+  thead tr:last-child th { padding: 8px 14px; text-align: center; font-size: 8px; letter-spacing: 2px; text-transform: uppercase; font-weight: 300; color: var(--gold-light); border-bottom: 2px solid var(--gold); }
+  tbody tr { border-bottom: 1px solid rgba(212,207,198,0.4); transition: background 0.15s; }
+  tbody tr:hover { background: rgba(200,168,75,0.04); }
+  tbody td { padding: 8px 14px; vertical-align: middle; }
+  tbody td:first-child { font-size: 11px; font-weight: 400; color: var(--bark); white-space: nowrap; padding-left: 16px; }
+  tbody td input[type="text"], tbody td input[type="number"] { width: 100%; font-size: 11px; padding: 6px 0; }
+  .submit-area { text-align: center; padding-top: 40px; border-top: 1px solid var(--mist); margin-top: 48px; }
+  .submit-note { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 14px; color: var(--bark); margin-bottom: 28px; opacity: 0.7; }
+  .btn-submit { display: inline-block; background: var(--forest); color: var(--gold); border: none; padding: 18px 60px; font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 5px; text-transform: uppercase; cursor: pointer; transition: all 0.25s; position: relative; overflow: hidden; }
+  .btn-submit::before { content:''; position:absolute; inset:0; background:var(--gold); transform:scaleX(0); transform-origin:left; transition:transform 0.3s ease; z-index:0; }
+  .btn-submit:hover::before { transform: scaleX(1); }
+  .btn-submit:hover { color: var(--forest); }
+  .btn-submit span { position: relative; z-index: 1; }
+  .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+  .success-banner { display: none; background: var(--forest); color: var(--cream); text-align: center; padding: 20px; margin-top: 24px; font-family: 'Cormorant Garamond', serif; font-size: 18px; font-style: italic; }
+  .success-banner.show { display: block; }
+
+  /* ── EDIT MODAL ── */
+  .modal-overlay { display:none; position:fixed; inset:0; background:rgba(26,46,26,0.65); z-index:200; align-items:center; justify-content:center; }
+  .modal-overlay.show { display:flex; }
+  .modal { background: var(--warm-white); padding: 40px; max-width: 440px; width: 90%; position: relative; }
+  .modal h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 300; color: var(--forest); margin-bottom: 8px; }
+  .modal p { font-size: 11px; color: var(--bark); margin-bottom: 24px; line-height: 1.8; }
+  .modal-field { display:flex; flex-direction:column; gap:6px; margin-bottom:20px; }
+  .modal-field label { font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--bark); }
+  .modal-field input { border:none; border-bottom:1px solid var(--mist); padding:10px 0; font-family:'DM Mono',monospace; font-size:14px; color:var(--forest); outline:none; background:transparent; width:100%; }
+  .modal-field input:focus { border-bottom-color:var(--gold); }
+  .modal-btns { display:flex; gap:10px; flex-wrap:wrap; }
+  .modal-close { position:absolute; top:14px; right:18px; background:none; border:none; font-size:22px; cursor:pointer; color:var(--bark); line-height:1; }
+  .modal-msg { font-size:11px; margin-top:12px; padding:10px; display:none; }
+  .modal-msg.error { background:#fdecea; color:#c62828; display:block; }
+  .modal-msg.info  { background:#e8f5e9; color:#2e7d32; display:block; }
+
+  /* ── PRINT / PDF ── */
+  @media print {
+    @page { size: A4; margin: 14mm 12mm; }
+    .action-bar, .modal-overlay, .edit-mode-banner, .submit-area { display: none !important; }
+    body { background: #fff; }
+    .header { background: #1a2e1a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; padding: 20px; }
+    .school-name { font-size: 30px !important; }
+    .tagline { font-size: 11px !important; }
+    .core-values span { font-size: 7px !important; padding: 2px 6px !important; }
+    .form-container { padding: 12px 0 0; max-width: 100%; }
+    .section { margin-bottom: 20px; page-break-inside: avoid; animation: none !important; }
+    .section-label { font-size: 8px; letter-spacing: 3px; margin-bottom: 10px; padding-bottom: 6px; }
+    .grid-2 { grid-template-columns: repeat(2,1fr); gap: 10px; }
+    input, select, textarea { font-size: 11px !important; padding: 3px 0 !important; border-bottom: 1px solid #bbb !important; }
+    textarea { border: 1px solid #bbb !important; padding: 6px !important; min-height: 48px !important; }
+    table { font-size: 9px; }
+    thead tr { background: #1a2e1a !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    thead th { padding: 5px 7px !important; font-size: 7px !important; }
+    tbody td { padding: 4px 7px !important; }
+    tbody td input { font-size: 9px !important; padding: 2px 0 !important; }
+    label { font-size: 8px !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ACTION BAR -->
+<div class="action-bar" id="actionBar">
+  <button class="action-btn green" onclick="printForm()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+    Print
+  </button>
+  <button class="action-btn gold" onclick="exportPDF()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+    Save as PDF
+  </button>
+  <button class="action-btn amber" onclick="openEditModal()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+    Edit My Details
+  </button>
+</div>
+
+<!-- EDIT MODE BANNER -->
+<div class="edit-mode-banner" id="editBanner">
+  ✏ Edit Mode — Roll No: <span id="editRollDisplay"></span> &nbsp;|&nbsp; Make changes and click "Update Profile" below
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-inner">
+    <div class="school-motto">Truth is Strength</div>
+    <div class="school-name">The Assam Valley School</div>
+    <div class="form-title">Tutee Profile — Academic Year 2026–2027</div>
+    <p class="tagline">"To create citizens beyond boundaries by building strength of character and preparedness for life, believing that education is the best adventure in a child's life."</p>
+    <div class="core-values">
+      <span>Respect</span><span>Resilience</span><span>Integrity</span><span>Pursuit of Excellence</span>
+    </div>
+    <div class="academic-year">Academic Year 2026 – 2027</div>
+  </div>
+</div>
+
+<!-- FORM -->
+<div class="form-container">
+  <form id="tuteeForm" onsubmit="handleSubmit(event)">
+
+    <!-- TUTEE INFORMATION -->
+    <div class="section">
+      <div class="section-label">Tutee Information</div>
+      <div class="grid grid-2">
+        <div class="field full"><label>Full Name</label><input type="text" name="tuteeName" placeholder="As per school records" required></div>
+        <div class="field"><label>Roll Number</label><input type="text" name="rollNo" id="rollNo" placeholder="—"></div>
+        <div class="field"><label>Class &amp; Section</label><input type="text" name="classSection" placeholder="e.g. Class X — A"></div>
+        <div class="field"><label>Date of Birth</label><input type="date" name="dob"></div>
+        <div class="field"><label>Religion</label><input type="text" name="religion" placeholder="—"></div>
+        <div class="field"><label>House</label><input type="text" name="house" placeholder="—"></div>
+        <div class="field"><label>Tutor</label><input type="text" name="tutor" placeholder="Tutor name"></div>
+        <div class="field"><label>Head of Senior Management (HSM)</label><input type="text" name="hsm" placeholder="Name of HSM"></div>
+        <div class="field"><label>Email ID</label><input type="email" name="tuteeEmail" placeholder="student@avskonwar.com"></div>
+        <div class="field"><label>Mobile Number</label><input type="tel" name="tuteeMobile" placeholder="+91 XXXXX XXXXX"></div>
+        <div class="field full"><label>Personal Statement</label><textarea name="personalStatement" placeholder="Write a brief personal statement…"></textarea></div>
+        <div class="field"><label>Blood Group</label>
+          <select name="bloodGroup"><option value="">Select —</option><option>A+</option><option>A−</option><option>B+</option><option>B−</option><option>O+</option><option>O−</option><option>AB+</option><option>AB−</option></select>
+        </div>
+        <div class="field"><label>Food Preference</label><input type="text" name="foodPref" placeholder="e.g. Vegetarian"></div>
+      </div>
+    </div>
+
+    <!-- FATHER -->
+    <div class="section">
+      <div class="section-label">Father's Details</div>
+      <div class="grid grid-2">
+        <div class="field full"><label>Father's Name</label><input type="text" name="fatherName" placeholder="Full name"></div>
+        <div class="field"><label>Occupation</label><input type="text" name="fatherOccupation" placeholder="—"></div>
+        <div class="field"><label>Email ID</label><input type="email" name="fatherEmail" placeholder="—"></div>
+        <div class="field"><label>Mobile Number</label><input type="tel" name="fatherMobile" placeholder="+91 XXXXX XXXXX"></div>
+        <div class="field full"><label>Address</label><textarea name="fatherAddress" placeholder="Full postal address…" style="min-height:60px;"></textarea></div>
+      </div>
+    </div>
+
+    <!-- MOTHER -->
+    <div class="section">
+      <div class="section-label">Mother's Details</div>
+      <div class="grid grid-2">
+        <div class="field full"><label>Mother's Name</label><input type="text" name="motherName" placeholder="Full name"></div>
+        <div class="field"><label>Occupation</label><input type="text" name="motherOccupation" placeholder="—"></div>
+        <div class="field"><label>Email ID</label><input type="email" name="motherEmail" placeholder="—"></div>
+        <div class="field"><label>Mobile Number</label><input type="tel" name="motherMobile" placeholder="+91 XXXXX XXXXX"></div>
+        <div class="field full"><label>Address</label><textarea name="motherAddress" placeholder="Full postal address…" style="min-height:60px;"></textarea></div>
+      </div>
+    </div>
+
+    <!-- BACKGROUND -->
+    <div class="section">
+      <div class="section-label">Background &amp; Interests</div>
+      <div class="grid grid-2">
+        <div class="field"><label>Last School Attended</label><input type="text" name="lastSchool" placeholder="School name"></div>
+        <div class="field"><label>Place</label><input type="text" name="lastSchoolPlace" placeholder="City / Town"></div>
+        <div class="field full">
+          <label>Academic Standing</label>
+          <div class="academics-row">
+            <div class="radio-group">
+              <label class="radio-label"><input type="radio" name="academicLevel" value="Excellent"> Excellent</label>
+              <label class="radio-label"><input type="radio" name="academicLevel" value="Good"> Good</label>
+              <label class="radio-label"><input type="radio" name="academicLevel" value="Average"> Average</label>
+              <label class="radio-label"><input type="radio" name="academicLevel" value="Below Average"> Below Average</label>
+            </div>
+            <div class="field" style="margin-top:0; min-width:160px;">
+              <label>Last Exam Result (%)</label>
+              <input type="number" name="lastResult" min="0" max="100" placeholder="e.g. 82">
+            </div>
+          </div>
+        </div>
+        <div class="field full"><label>Sports (I like / I am good at)</label><input type="text" name="sports" placeholder="e.g. Cricket, Swimming, Athletics…"></div>
+        <div class="field full"><label>Interests / Hobbies / Activities</label><input type="text" name="hobbies" placeholder="e.g. Reading, Robotics, Music…"></div>
+        <div class="field full"><label>Awards &amp; Achievements</label><textarea name="awards" placeholder="List any notable awards, honours, or achievements…" style="min-height:60px;"></textarea></div>
+        <div class="field"><label>Ambition / Career Goal</label><input type="text" name="ambition" placeholder="e.g. Medicine, Engineering, Law…"></div>
+        <div class="field"><label>Siblings (if any)</label><input type="text" name="siblings" placeholder="Name(s) and class(es)"></div>
+      </div>
+    </div>
+
+    <!-- ACADEMIC TARGETS -->
+    <div class="section">
+      <div class="section-label">Academic Targets</div>
+      <p style="font-size:11px;color:var(--bark);margin-bottom:20px;line-height:1.7;opacity:0.8;">A step-by-step approach to making things happen, helping the student make progress towards achieving goals within a time scale.</p>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th rowspan="2" style="text-align:left;padding-left:16px;width:140px;">Subject</th><th colspan="2">Summer Semester</th><th colspan="2">Founders Semester</th><th colspan="2">Winter Semester</th></tr>
+            <tr><th>Target</th><th>Achieved</th><th>Target</th><th>Achieved</th><th>Target</th><th>Achieved</th></tr>
+          </thead>
+          <tbody id="academicTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- SPORTS TARGETS -->
+    <div class="section">
+      <div class="section-label">Sports Targets</div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th rowspan="2" style="text-align:left;padding-left:16px;width:140px;">Category</th><th colspan="2">Summer Semester</th><th colspan="2">Founders Semester</th><th colspan="2">Winter Semester</th></tr>
+            <tr><th>Target</th><th>Achievement</th><th>Target</th><th>Achievement</th><th>Target</th><th>Achievement</th></tr>
+          </thead>
+          <tbody id="sportsTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ACTIVITY TARGETS -->
+    <div class="section">
+      <div class="section-label">Activity Targets — Cultural Programme</div>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr><th rowspan="2" style="text-align:left;padding-left:16px;width:140px;">Activity</th><th colspan="2">Summer Semester</th><th colspan="2">Founders Semester</th><th colspan="2">Winter Semester</th></tr>
+            <tr><th>Target</th><th>Achievement</th><th>Target</th><th>Achievement</th><th>Target</th><th>Achievement</th></tr>
+          </thead>
+          <tbody id="activityTable"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ADDITIONAL -->
+    <div class="section">
+      <div class="section-label">Additional Information</div>
+      <div class="grid">
+        <div class="field"><label>Career Paths</label><textarea name="careerPaths" placeholder="Areas of interest, planned streams, future career directions…"></textarea></div>
+        <div class="field"><label>Medical Issues (if any)</label><textarea name="medicalIssues" placeholder="Any known conditions, allergies, medications, or special requirements…"></textarea></div>
+        <div class="field"><label>Disciplinary Issues (if any)</label><textarea name="disciplinaryIssues" placeholder="Any relevant prior disciplinary information…"></textarea></div>
+      </div>
+    </div>
+
+    <!-- SUBMIT -->
+    <div class="submit-area">
+      <p class="submit-note" id="submitNote">Please review all entries before submitting the tutee profile.</p>
+      <button type="submit" class="btn-submit" id="submitBtn"><span id="submitBtnText">Submit Profile</span></button>
+      <div class="success-banner" id="successBanner">Profile submitted successfully. Welcome to The Assam Valley School.</div>
+    </div>
+
+  </form>
+</div>
+
+<!-- EDIT MODAL -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeEditModal()">&#x2715;</button>
+    <h3>Edit Your Profile</h3>
+    <p>Enter your Roll Number to load your existing details. You can then make changes and re-submit to update your record.</p>
+    <div class="modal-field">
+      <label>Roll Number</label>
+      <input type="text" id="lookupRoll" placeholder="e.g. 2401" onkeydown="if(event.key==='Enter')loadProfile()">
+    </div>
+    <div class="modal-btns">
+      <button class="action-btn green" onclick="loadProfile()">Load My Profile</button>
+      <button class="action-btn gold" onclick="closeEditModal()">Cancel</button>
+    </div>
+    <div class="modal-msg" id="modalMsg"></div>
+  </div>
+</div>
+
+<script>
+  const SHEET_URL = 'https://script.google.com/macros/s/AKfycbwPZzRRLDmhFxV36pcLaCVnAX-dQUBqKQSuwKTXSZhS1xuKbBtrlrQLUp6nQxsoItm74Q/exec';
+
+  // ── BUILD TABLES ──
+  const academicSubjects = ['English','Hindi / Accountancy','Mathematics / EVS','Physics / Political Science','Chemistry / Economics','Biology / Sociology','History & Civics','Geography / Bio Technology','Psychology / Commerce','PE / Art / Computer Science'];
+  const sportsCategories = ['Inter-House','Inter-School','IPSC','Inter-District','Any Other'];
+  const activityCategories = ['Inter-House','Inter-School','MUN','Round Square','Other'];
+
+  function buildTable(tbodyId, rows) {
+    const tbody = document.getElementById(tbodyId);
+    rows.forEach((row, i) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `<td>${row}</td>` + ['summer','founders','winter'].map(sem => `
+        <td><input type="text" name="${tbodyId}_${i}_${sem}_target" placeholder="—"></td>
+        <td><input type="text" name="${tbodyId}_${i}_${sem}_achieved" placeholder="—"></td>
+      `).join('');
+      tbody.appendChild(tr);
+    });
+  }
+  buildTable('academicTable', academicSubjects);
+  buildTable('sportsTable', sportsCategories);
+  buildTable('activityTable', activityCategories);
+
+  // ── PRINT ──
+  function printForm() { window.print(); }
+
+  // ── PDF (browser print-to-PDF) ──
+  function exportPDF() {
+    const name = document.querySelector('[name="tuteeName"]').value || 'Tutee';
+    const roll = document.querySelector('[name="rollNo"]').value || '';
+    document.title = `AVS_Profile_${name.replace(/\s+/g,'_')}${roll ? '_'+roll : ''}`;
+    window.print();
+  }
+
+  // ── SUBMIT ──
+  let isEditMode = false;
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submitBtn');
+    const btnText = document.getElementById('submitBtnText');
+    btn.disabled = true;
+    btnText.textContent = 'Submitting…';
+
+    const data = new FormData(e.target);
+    const obj = Object.fromEntries(data.entries());
+    obj._editMode = isEditMode ? 'update' : 'new';
+    obj._timestamp = new Date().toISOString();
+
+    try {
+      await fetch(SHEET_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(obj)
+      });
+      const banner = document.getElementById('successBanner');
+      banner.textContent = isEditMode
+        ? '✓ Profile updated successfully.'
+        : '✓ Profile submitted successfully. Welcome to The Assam Valley School.';
+      banner.classList.add('show');
+      btnText.textContent = isEditMode ? 'Updated ✓' : 'Submitted ✓';
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    } catch (err) {
+      alert('Submission failed. Please check your connection and try again.');
+      btn.disabled = false;
+      btnText.textContent = isEditMode ? 'Update Profile' : 'Submit Profile';
+    }
+  }
+
+  // ── EDIT MODAL ──
+  function openEditModal() {
+    document.getElementById('editModal').classList.add('show');
+    document.getElementById('lookupRoll').focus();
+    document.getElementById('modalMsg').className = 'modal-msg';
+    document.getElementById('modalMsg').textContent = '';
+  }
+  function closeEditModal() {
+    document.getElementById('editModal').classList.remove('show');
+  }
+
+  async function loadProfile() {
+    const roll = document.getElementById('lookupRoll').value.trim();
+    const msg = document.getElementById('modalMsg');
+    if (!roll) { showModalMsg('Please enter your Roll Number.', 'error'); return; }
+
+    showModalMsg('Looking up your profile…', 'info');
+
+    try {
+      // Fetch sheet as CSV (published sheets) — we use the Apps Script GET endpoint
+      const res = await fetch(`${SHEET_URL}?rollNo=${encodeURIComponent(roll)}`, { method: 'GET' });
+      const json = await res.json();
+
+      if (json.result === 'found' && json.data) {
+        populateForm(json.data);
+        closeEditModal();
+        setEditMode(roll);
+      } else {
+        showModalMsg('No profile found for Roll No: ' + roll + '. Please check and try again.', 'error');
+      }
+    } catch(err) {
+      // Fallback: if GET isn't set up on Apps Script, guide the user
+      showModalMsg('Could not connect. Make sure your Apps Script supports GET requests (see instructions below).', 'error');
+    }
+  }
+
+  function showModalMsg(text, type) {
+    const el = document.getElementById('modalMsg');
+    el.textContent = text;
+    el.className = 'modal-msg ' + type;
+  }
+
+  function setEditMode(roll) {
+    isEditMode = true;
+    document.getElementById('editBanner').classList.add('show');
+    document.getElementById('editRollDisplay').textContent = roll;
+    document.getElementById('submitBtnText').textContent = 'Update Profile';
+    document.getElementById('submitNote').textContent = 'Review your changes carefully before updating your profile.';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function populateForm(data) {
+    const form = document.getElementById('tuteeForm');
+    Object.entries(data).forEach(([key, value]) => {
+      const el = form.querySelector(`[name="${key}"]`);
+      if (!el) return;
+      if (el.type === 'radio') {
+        const radio = form.querySelector(`[name="${key}"][value="${value}"]`);
+        if (radio) radio.checked = true;
+      } else if (el.tagName === 'SELECT') {
+        el.value = value;
+      } else {
+        el.value = value;
+      }
+    });
+  }
+</script>
+</body>
+</html>
